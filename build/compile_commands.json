@@ -1,0 +1,44 @@
+[
+{
+  "directory": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/build/include/CSerialPort/lib",
+  "command": "/usr/bin/c++ -DBUILDING_LIBCSERIALPORT -I/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/cmake/../include -O3 -DNDEBUG -std=c++11 -o CMakeFiles/libcserialport.dir/__/src/SerialPort.cpp.o -c /home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPort.cpp",
+  "file": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPort.cpp",
+  "output": "include/CSerialPort/lib/CMakeFiles/libcserialport.dir/__/src/SerialPort.cpp.o"
+},
+{
+  "directory": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/build/include/CSerialPort/lib",
+  "command": "/usr/bin/c++ -DBUILDING_LIBCSERIALPORT -I/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/cmake/../include -O3 -DNDEBUG -std=c++11 -o CMakeFiles/libcserialport.dir/__/src/SerialPortBase.cpp.o -c /home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortBase.cpp",
+  "file": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortBase.cpp",
+  "output": "include/CSerialPort/lib/CMakeFiles/libcserialport.dir/__/src/SerialPortBase.cpp.o"
+},
+{
+  "directory": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/build/include/CSerialPort/lib",
+  "command": "/usr/bin/c++ -DBUILDING_LIBCSERIALPORT -I/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/cmake/../include -O3 -DNDEBUG -std=c++11 -o CMakeFiles/libcserialport.dir/__/src/SerialPortInfo.cpp.o -c /home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortInfo.cpp",
+  "file": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortInfo.cpp",
+  "output": "include/CSerialPort/lib/CMakeFiles/libcserialport.dir/__/src/SerialPortInfo.cpp.o"
+},
+{
+  "directory": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/build/include/CSerialPort/lib",
+  "command": "/usr/bin/c++ -DBUILDING_LIBCSERIALPORT -I/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/cmake/../include -O3 -DNDEBUG -std=c++11 -o CMakeFiles/libcserialport.dir/__/src/SerialPortInfoBase.cpp.o -c /home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortInfoBase.cpp",
+  "file": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortInfoBase.cpp",
+  "output": "include/CSerialPort/lib/CMakeFiles/libcserialport.dir/__/src/SerialPortInfoBase.cpp.o"
+},
+{
+  "directory": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/build/include/CSerialPort/lib",
+  "command": "/usr/bin/c++ -DBUILDING_LIBCSERIALPORT -I/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/cmake/../include -O3 -DNDEBUG -std=c++11 -o CMakeFiles/libcserialport.dir/__/src/SerialPortAsyncBase.cpp.o -c /home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortAsyncBase.cpp",
+  "file": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortAsyncBase.cpp",
+  "output": "include/CSerialPort/lib/CMakeFiles/libcserialport.dir/__/src/SerialPortAsyncBase.cpp.o"
+},
+{
+  "directory": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/build/include/CSerialPort/lib",
+  "command": "/usr/bin/c++ -DBUILDING_LIBCSERIALPORT -I/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/cmake/../include -O3 -DNDEBUG -std=c++11 -o CMakeFiles/libcserialport.dir/__/src/SerialPortUnixBase.cpp.o -c /home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortUnixBase.cpp",
+  "file": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortUnixBase.cpp",
+  "output": "include/CSerialPort/lib/CMakeFiles/libcserialport.dir/__/src/SerialPortUnixBase.cpp.o"
+},
+{
+  "directory": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/build/include/CSerialPort/lib",
+  "command": "/usr/bin/c++ -DBUILDING_LIBCSERIALPORT -I/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/cmake/../include -O3 -DNDEBUG -std=c++11 -o CMakeFiles/libcserialport.dir/__/src/SerialPortInfoUnixBase.cpp.o -c /home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortInfoUnixBase.cpp",
+  "file": "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/include/CSerialPort/src/SerialPortInfoUnixBase.cpp",
+  "output": "include/CSerialPort/lib/CMakeFiles/libcserialport.dir/__/src/SerialPortInfoUnixBase.cpp.o"
+}
+]

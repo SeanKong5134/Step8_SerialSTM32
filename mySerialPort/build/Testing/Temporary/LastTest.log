@@ -1,0 +1,76 @@
+Start testing: Dec 01 21:35 CST
+----------------------------------------------------------
+1/1 Testing: step8_selftest
+1/1 Test: step8_selftest
+Command: "/home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/build/step8" "--self-test"
+Directory: /home/kxp/Desktop/RM_ws/StepByStep/Step8_SerialSTM32/build
+"step8_selftest" start time: Dec 01 21:35 CST
+Output:
+----------------------------------------------------------
+==================== Step 8 · 协议单元测试 ====================
+[PASS] WHEEL/MOVE 帧长/帧头
+[PASS] SEQ/OBJECT/TYPE/LEN
+[PASS] WHEEL/MOVE 解码
+[PASS] WHEEL/MOVE 负载
+[PASS] 分片接收
+[PASS] 坏 CRC 拒绝
+[PASS] 坏帧后重同步
+[PASS] RESULT 解析
+[PASS] TRACE 解析
+[PASS] HEART 解析
+[PASS] ROTATION/ROTATE 类型/负载
+==================== Step 8 · 虚拟串口通信 ====================
+[HOST] 串口: /dev/pts/5 (115200 8N1, CSerialPort)
+[HOST TX] (10 B): AA 55 01 01 01 03 3C 00 64 8E
+[STM32] RX WHEEL/MOVE seq=1 len=3
+[STM32]   WHEEL MOVE speed=60 dir=0 dist=100
+[HOST RX] WHEEL/HEART seq=0 len=1
+[HOST]   HEART object=WHEEL state=0
+[HOST RX] ROD/HEART seq=1 len=1
+[HOST]   HEART object=ROD state=0
+[HOST RX] JAW/HEART seq=2 len=1
+[HOST]   HEART object=JAW state=0
+[HOST RX] ROTATION/HEART seq=3 len=1
+[HOST]   HEART object=ROTATION state=0
+[HOST RX] R_PI/HEART seq=4 len=1
+[HOST]   HEART object=R_PI state=0
+[HOST RX] R_PI/TRACE seq=5 len=1
+[HOST]   TRACE bits=24
+[HOST RX] R_PI/RESULT seq=6 len=1
+[HOST]   RESULT code=0
+[HOST TX] (9 B): AA 55 02 01 02 02 28 40 0B
+[STM32] RX WHEEL/ROTATE seq=2 len=2
+[STM32]   WHEEL ROTATE speed=40 angle=64
+[HOST RX] R_PI/RESULT seq=7 len=1
+[HOST]   RESULT code=0
+[HOST TX] (8 B): AA 55 03 02 01 01 01 F3
+[STM32] RX ROD/MOVE seq=3 len=1
+[STM32]   ROD MOVE pos=1
+[HOST RX] R_PI/RESULT seq=8 len=1
+[HOST]   RESULT code=0
+[HOST TX] (8 B): AA 55 04 03 01 01 01 CC
+[STM32] RX JAW/SWITCH seq=4 len=1
+[STM32]   JAW SWITCH state=1
+[HOST RX] R_PI/RESULT seq=9 len=1
+[HOST]   RESULT code=0
+[HOST TX] (8 B): AA 55 05 04 01 01 01 CC
+[STM32] RX ROTATION/ROTATE seq=5 len=1
+[STM32]   ROTATION pos=1
+[HOST RX] R_PI/RESULT seq=10 len=1
+[HOST]   RESULT code=0
+[HOST] 统计: 命令=5 成功RESULT=5 失败RESULT=0 TRACE=1 HEART=5
+[PASS] 所有命令收到成功 RESULT
+[PASS] 没有失败 RESULT
+[PASS] 收到 TRACE
+[PASS] 收到 HEART
+------------------------------------------------------------
+验收: Step 8  全部通过
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"step8_selftest" end time: Dec 01 21:35 CST
+"step8_selftest" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 01 21:35 CST

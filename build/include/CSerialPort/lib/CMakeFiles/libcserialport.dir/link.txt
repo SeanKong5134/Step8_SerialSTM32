@@ -1,0 +1,2 @@
+/usr/bin/ar qc libcserialport.a CMakeFiles/libcserialport.dir/__/src/SerialPort.cpp.o CMakeFiles/libcserialport.dir/__/src/SerialPortBase.cpp.o CMakeFiles/libcserialport.dir/__/src/SerialPortInfo.cpp.o CMakeFiles/libcserialport.dir/__/src/SerialPortInfoBase.cpp.o CMakeFiles/libcserialport.dir/__/src/SerialPortAsyncBase.cpp.o CMakeFiles/libcserialport.dir/__/src/SerialPortUnixBase.cpp.o CMakeFiles/libcserialport.dir/__/src/SerialPortInfoUnixBase.cpp.o
+/usr/bin/ranlib libcserialport.a

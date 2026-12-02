@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG CMakeFiles/step8.dir/src/main.cpp.o CMakeFiles/step8.dir/src/protocol.cpp.o CMakeFiles/step8.dir/src/serial_link.cpp.o CMakeFiles/step8.dir/src/stm32_sim.cpp.o -o step8  include/CSerialPort/lib/libcserialport.a -lpthread 
