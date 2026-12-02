@@ -1,6 +1,7 @@
 #include "protocol.hpp"
 
 #include <algorithm>
+#include <cstdio>
 
 namespace proto
 {
@@ -234,5 +235,104 @@ namespace proto
         if (!state || f.type != type::kHeart || f.payload.size() < 1) return false;
         *state = f.payload[0];
         return true;
+    }
+
+    // 打印 HEX。
+    // bytes：数据；label：前缀；max_bytes：最多打印几个。
+    void printHex(const std::vector<uint8_t> &bytes, const char *label, size_t max_bytes)
+    {
+        std::printf("%s (%zu B):", label, bytes.size());
+        const size_t n = std::min(bytes.size(), max_bytes);
+        for (size_t i = 0; i < n; ++i) std::printf(" %02X", bytes[i]);
+        if (bytes.size() > n) std::printf(" ...");
+        std::printf("\n");
+    }
+
+    // 打印一帧的内容（不修改任何状态）。
+    void printRx(const Frame &f)
+    {
+        std::printf("[HOST RX] %s/%s seq=%u len=%zu\n", objectName(f.object),
+                    typeName(f.object, f.type), f.seq, f.payload.size());
+
+        // HEART 与 OBJECT 无关，先单独处理
+        if (f.type == type::kHeart)
+        {
+            uint8_t state = 0;
+            if (parseHeart(f, &state)) std::printf("        HEART state=%u\n", state);
+            return;
+        }
+
+        // 其余按 OBJECT + TYPE 二重 switch 输出
+        switch (f.object)
+        {
+            case Object::RPi:
+                switch (f.type)
+                {
+                    case type::kResult:
+                    {
+                        uint8_t code = 0;
+                        if (parseResult(f, &code)) std::printf("        RESULT code=%u\n", code);
+                        break;
+                    }
+                    case type::kTrace:
+                    {
+                        uint8_t bits = 0;
+                        if (parseTrace(f, &bits)) std::printf("        TRACE bits=%u\n", bits);
+                        break;
+                    }
+                    default:
+                        break;
+                }
+                break;
+            case Object::Wheel:
+                switch (f.type)
+                {
+                    case type::kMove:
+                        if (f.payload.size() == 3)
+                            std::printf("        MOVE speed=%u dir=%u dist=%u\n", f.payload[0],
+                                        f.payload[1], f.payload[2]);
+                        break;
+                    case type::kRotate:
+                        if (f.payload.size() == 2)
+                            std::printf("        ROTATE speed=%u angle=%u\n", f.payload[0],
+                                        f.payload[1]);
+                        break;
+                    default:
+                        break;
+                }
+                break;
+            case Object::Rod:
+                switch (f.type)
+                {
+                    case type::kMove:
+                        if (f.payload.size() == 1) std::printf("        MOVE pos=%u\n", f.payload[0]);
+                        break;
+                    default:
+                        break;
+                }
+                break;
+            case Object::Jaw:
+                switch (f.type)
+                {
+                    case type::kSwitch:
+                        if (f.payload.size() == 1) std::printf("        SWITCH state=%u\n", f.payload[0]);
+                        break;
+                    default:
+                        break;
+                }
+                break;
+            case Object::Rotation:
+                switch (f.type)
+                {
+                    case type::kRotatePos:
+                        if (f.payload.size() == 1) std::printf("        ROTATE pos=%u\n", f.payload[0]);
+                        break;
+                    default:
+                        break;
+                }
+                break;
+            default:
+                break;
+        }
     }
 } // namespace proto

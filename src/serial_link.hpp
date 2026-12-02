@@ -21,57 +21,59 @@
 
 // 串口封装：只负责打开/发送/接收完整帧/关闭。
 // 直接继承 CSerialPortListener，不再额外写一个 Listener 类。
-class SerialLink : public itas109::CSerialPortListener {
- public:
-  // 构造：不打开串口。
-  SerialLink() = default;
+class SerialLink : public itas109::CSerialPortListener
+{
+public:
+    // 构造：不打开串口。
+    SerialLink() = default;
 
-  // 析构：关闭串口。
-  ~SerialLink();
+    // 析构：关闭串口。
+    ~SerialLink();
 
-  // 禁止拷贝（CSerialPort 不可拷贝）。
-  SerialLink(const SerialLink&) = delete;
-  SerialLink& operator=(const SerialLink&) = delete;
+    // 禁止拷贝（CSerialPort 不可拷贝）。
+    SerialLink(const SerialLink &) = delete;
 
-  // 打开串口并启动异步接收。
-  // device：串口路径，如 /dev/ttyUSB0 或 PTY 从端；
-  // baud：9600/57600/115200；
-  // err：失败原因（可为 nullptr）。
-  // 返回：成功 true。
-  bool open(const std::string& device, int baud = 115200, std::string* err = nullptr);
+    SerialLink &operator=(const SerialLink &) = delete;
 
-  // 关闭串口并停止接收线程。
-  void close();
+    // 打开串口并启动异步接收。
+    // device：串口路径，如 /dev/ttyUSB0 或 PTY 从端；
+    // baud：9600/57600/115200；
+    // err：失败原因（可为 nullptr）。
+    // 返回：成功 true。
+    bool open(const std::string &device, int baud = 115200, std::string *err = nullptr);
 
-  // 串口是否已打开。
-  // 返回：已打开 true。
-  bool isOpen() const { return open_; }
+    // 关闭串口并停止接收线程。
+    void close();
 
-  // 发送一帧（编码 + 写入）。
-  // frame：待发送帧；返回：完整写入 true。
-  bool send(const proto::Frame& frame);
+    // 串口是否已打开。
+    // 返回：已打开 true。
+    bool isOpen() const { return open_; }
 
-  // 等待一帧完整数据（从接收队列取）。
-  // frame：输出帧；timeout_ms：超时时间。
-  // 返回：取到 true；超时/串口关闭 false。
-  bool waitFrame(proto::Frame* frame, int timeout_ms);
+    // 发送一帧（编码 + 写入）。
+    // frame：待发送帧；返回：完整写入 true。
+    bool send(const proto::Frame &frame);
 
-  // CSerialPort 数据到达回调。
-  // portName：端口名；readBufferSize：可读字节数。
-  void onReadEvent(const char* portName, unsigned int readBufferSize) override;
+    // 等待一帧完整数据（从接收队列取）。
+    // frame：输出帧；timeout_ms：超时时间。
+    // 返回：取到 true；超时/串口关闭 false。
+    bool waitFrame(proto::Frame *frame, int timeout_ms);
 
- private:
-  // 回调里真正处理字节：读出来、喂解析器、完整帧入队。
-  // readBufferSize：CSerialPort 通知的可读字节数。
-  void onRead(unsigned int readBufferSize);
+    // CSerialPort 数据到达回调。
+    // portName：端口名；readBufferSize：可读字节数。
+    void onReadEvent(const char *portName, unsigned int readBufferSize) override;
 
-  itas109::CSerialPort sp_;       // CSerialPort 对象
-  proto::Parser parser_;          // 流式帧解析器
-  std::mutex mu_;                 // 保护队列
-  std::condition_variable cv_;    // 通知主线程
-  std::deque<proto::Frame> frames_;// 已解析的完整帧
-  bool open_ = false;             // 是否打开
-  bool closed_ = false;           // 是否已关闭（唤醒等待者）
+private:
+    // 回调里真正处理字节：读出来、喂解析器、完整帧入队。
+    // readBufferSize：CSerialPort 通知的可读字节数。
+    void onRead(unsigned int readBufferSize);
+
+    itas109::CSerialPort sp_; // CSerialPort 对象
+    proto::Parser parser_; // 流式帧解析器
+    std::mutex mu_; // 保护队列
+    std::condition_variable cv_; // 通知主线程
+    std::deque<proto::Frame> frames_; // 已解析的完整帧
+    bool open_ = false; // 是否打开
+    bool closed_ = false; // 是否已关闭（唤醒等待者）
 };
 
 // 创建一对 PTY 虚拟串口（仅用于无硬件自测）。
@@ -79,4 +81,4 @@ class SerialLink : public itas109::CSerialPortListener {
 // master_fd：输出主端 fd（模拟 STM32 用）；
 // err：失败原因。
 // 返回：成功 true。
-bool createPty(std::string* slave_path, int* master_fd, std::string* err);
+bool createPty(std::string *slave_path, int *master_fd, std::string *err);
