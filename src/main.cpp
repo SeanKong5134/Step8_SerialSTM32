@@ -96,6 +96,6 @@ static bool protocolUnitTests()
 // 程序入口：只跑协议测试。
 int main()
 {
-    std::printf("==================--- Step 8 · 协议单元测试 ---==================\n");
+    std::printf("==================----- Step 8 · 协议单元测试 -----==================\n");
     return protocolUnitTests() ? 0 : 1;
 }
